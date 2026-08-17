@@ -1388,6 +1388,9 @@ const CONFIG = {
 
     rotationSeconds: 5,
 
+    /* ACTUALISATION SILENCIEUSE TWITCH (secondes) */
+    refreshSeconds: 30,
+
 
     /*
         Afficher ou masquer le Sub Goal.
@@ -2469,6 +2472,44 @@ function createParticles() {
 
 
 /* ============================================================
+   ACTUALISATION SILENCIEUSE DES ABONNÉS
+   ============================================================ */
+
+let activeToken = null;
+let activeBroadcasterID = null;
+let activeBroadcasterLogin = null;
+let currentSubscribers = [];
+let refreshTimer = null;
+let refreshInProgress = false;
+
+function subscriberSignature(subscribers) {
+    return subscribers.map(s => String(s.user_id) + ":" + String(s.user_name || "") + ":" + String(s.tier || "")).sort().join("|");
+}
+
+async function refreshSubscribersSilently() {
+    if (refreshInProgress || !activeToken || !activeBroadcasterID) return;
+    refreshInProgress = true;
+    try {
+        const allSubscribers = await getSubscribers(activeToken, activeBroadcasterID);
+        const subscribers = removeBroadcaster(allSubscribers, activeBroadcasterID, activeBroadcasterLogin);
+        const changed = subscriberSignature(currentSubscribers) !== subscriberSignature(subscribers);
+        updateGoal(subscribers.length);
+        if (changed) {
+            console.log("Mise à jour silencieuse des subs :", subscribers);
+            currentSubscribers = subscribers;
+            startRotation(currentSubscribers);
+        }
+    } catch (error) {
+        console.warn("Actualisation Twitch impossible ; dernières données conservées.", error);
+    } finally { refreshInProgress = false; }
+}
+
+function startSilentRefresh() {
+    if (refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = setInterval(refreshSubscribersSilently, Math.max(10, Number(CONFIG.refreshSeconds) || 30) * 1000);
+}
+
+/* ============================================================
    DÉMARRAGE
    ============================================================ */
 
@@ -2526,6 +2567,10 @@ async function start() {
         const broadcasterLogin =
             validation.login;
 
+        activeToken = token;
+        activeBroadcasterID = broadcasterID;
+        activeBroadcasterLogin = broadcasterLogin;
+
 
         if (
             !broadcasterID
@@ -2574,6 +2619,8 @@ async function start() {
                 broadcasterLogin
 
             );
+
+        currentSubscribers = subscribers;
 
 
         /*
@@ -2633,6 +2680,9 @@ async function start() {
         startRotation(
             subscribers
         );
+
+        // Vérification Twitch en arrière-plan, sans refresh OBS.
+        startSilentRefresh();
 
     }
 
