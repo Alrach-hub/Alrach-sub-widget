@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Alrach Sub Widget</title>
+<title>Alrach Sub Widget V2</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -433,23 +433,19 @@ body {
 .title {
 
     display: flex;
-
     align-items: center;
     justify-content: center;
-
-    gap: 12px;
+    gap: 14px;
 
     color: var(--gold-light);
 
-    font-size: 19px;
+    font-size: 26px;
     font-weight: 700;
-
-    letter-spacing: 5px;
-
+    letter-spacing: 2.4px;
     text-transform: uppercase;
 
     text-shadow:
-        0 0 8px rgba(255,170,0,.32);
+        0 0 9px rgba(255,170,0,.38);
 
 }
 
@@ -458,12 +454,10 @@ body {
 
     color: var(--purple);
 
-    font-size: 12px;
+    font-size: 16px;
 
     text-shadow:
-
         0 0 6px var(--purple),
-
         0 0 11px rgba(155,53,255,.7);
 
 }
@@ -530,10 +524,9 @@ body {
 
     position: relative;
 
-    height: 46px;
+    height: 58px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
@@ -545,30 +538,24 @@ body {
 #subscriberName {
 
     position: absolute;
-
     width: 100%;
 
     text-align: center;
 
     color: var(--cream);
 
-    font-size: 29px;
+    font-size: 36px;
     font-weight: 700;
-
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
 
     text-transform: uppercase;
-
     white-space: nowrap;
 
     text-shadow:
-
-        0 0 5px rgba(253,241,191,.55),
-
-        0 0 12px rgba(255,170,0,.12);
+        0 0 6px rgba(253,241,191,.60),
+        0 0 14px rgba(155,53,255,.15);
 
     transition:
-
         opacity .35s ease,
         transform .35s ease;
 
@@ -649,12 +636,9 @@ body {
 
     height: 1px;
 
-    margin:
-        19px 0
-        13px;
+    margin: 12px 0 12px;
 
     background:
-
         linear-gradient(
             90deg,
             transparent,
@@ -698,95 +682,93 @@ body {
 .goal-info {
 
     display: flex;
-
-    align-items: baseline;
+    align-items: center;
+    justify-content: space-between;
 
     width: 100%;
 
-    margin-bottom:
-        8px;
+    margin-bottom: 10px;
+    gap: 14px;
 
 }
 
 
 .goal-label {
 
-    color:
-        var(--gold-light);
+    color: var(--gold-light);
 
-    font-size:
-        18px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
 
-    font-weight:
-        700;
-
-    letter-spacing:
-        3px;
-
-    text-transform:
-        uppercase;
-
-}
-
-
-.goal-values {
-
-    margin-left:
-        auto;
-
-    display:
-        flex;
-
-    align-items:
-        baseline;
-
-    gap:
-        14px;
-
-}
-
-
-#goalText {
-
-    color:
-        var(--cream);
-
-    font-size:
-        27px;
-
-    font-weight:
-        700;
-
-    letter-spacing:
-        1px;
+    text-transform: uppercase;
 
     text-shadow:
-        0 0 6px rgba(253,241,191,.45);
+        0 0 6px rgba(255,170,0,.25);
 
 }
 
+.goal-reward-text {
 
-#goalPercent {
+    margin-left: auto;
 
-    min-width:
-        45px;
+    color: var(--cream);
 
-    color:
-        var(--purple-light);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .7px;
 
-    font-size:
-        20px;
-
-    font-weight:
-        700;
-
-    text-align:
-        right;
+    text-transform: uppercase;
+    text-align: right;
 
     text-shadow:
-        0 0 8px rgba(155,53,255,.65);
+        0 0 6px rgba(253,241,191,.25);
 
 }
+
+.goal-reward-text.unlocked {
+
+    color: var(--purple-light);
+
+    text-shadow:
+        0 0 7px var(--purple),
+        0 0 14px rgba(155,53,255,.55);
+
+}
+
+.goal-progress-row {
+
+    display: grid;
+    grid-template-columns: 34px 1fr 34px;
+    gap: 10px;
+    align-items: center;
+
+    width: 100%;
+
+}
+
+.goal-edge-value {
+
+    color: var(--cream);
+
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+
+    text-shadow:
+        0 0 6px rgba(253,241,191,.42);
+
+}
+
+
+
+
+
+
+
+
+
+
 
 
 /* ============================================================
@@ -798,27 +780,24 @@ body {
     position: relative;
 
     width: 100%;
-
-    height: 24px;
+    height: 28px;
 
     padding: 3px;
 
     overflow: hidden;
 
     border:
-        1px solid var(--gold);
+        1px solid var(--purple-light);
 
     border-radius:
-        12px;
+        14px;
 
     background:
         #090909;
 
     box-shadow:
-
         inset 0 0 9px rgba(0,0,0,.9),
-
-        0 0 6px rgba(255,170,0,.22);
+        0 0 8px rgba(155,53,255,.35);
 
 }
 
@@ -863,23 +842,20 @@ body {
     overflow: hidden;
 
     border-radius:
-        8px;
+        10px;
 
     background:
-
         linear-gradient(
             90deg,
-            #bd7600 0%,
-            var(--gold) 35%,
-            #ffd75a 70%,
-            #e89d00 100%
+            #5b179e 0%,
+            #8d2cff 38%,
+            #c46bff 72%,
+            #7a20e5 100%
         );
 
     box-shadow:
-
-        inset 0 1px 0 rgba(255,255,255,.45),
-
-        0 0 9px rgba(255,170,0,.60);
+        inset 0 1px 0 rgba(255,255,255,.38),
+        0 0 12px rgba(155,53,255,.75);
 
     transition:
         width 1.2s cubic-bezier(.22,.8,.25,1);
@@ -900,34 +876,33 @@ body {
     top: -40%;
     bottom: -40%;
 
-    width: 34px;
+    width: 44px;
 
-    left: -45px;
+    left: -55px;
 
     transform:
         skewX(-22deg);
 
     background:
-
         linear-gradient(
             90deg,
             transparent,
-            rgba(255,255,255,.18),
-            rgba(255,246,190,.90),
-            rgba(255,255,255,.18),
+            rgba(255,255,255,.14),
+            rgba(245,222,255,.95),
+            rgba(196,107,255,.42),
             transparent
         );
 
     filter:
-        blur(.5px);
+        blur(.4px);
 
     animation:
-        goldShine 3.2s ease-in-out infinite;
+        purpleShine 2.8s ease-in-out infinite;
 
 }
 
 
-@keyframes goldShine {
+@keyframes purpleShine {
 
     0% {
 
@@ -1080,96 +1055,32 @@ body {
     z-index: 6;
 
     top: 50%;
-
     left: 0%;
 
-    width: 12px;
-    height: 12px;
+    width: 13px;
+    height: 13px;
 
     transform:
         translate(-50%, -50%)
         rotate(45deg);
 
     background:
-
         linear-gradient(
             135deg,
-            #df9fff,
+            #f0c3ff,
             var(--purple) 48%,
             #54118f
         );
 
     border:
-        1px solid var(--gold-light);
+        1px solid #e7bcff;
 
     box-shadow:
-
-        0 0 5px var(--purple),
-
-        0 0 8px rgba(255,170,0,.45);
+        0 0 6px var(--purple),
+        0 0 12px rgba(155,53,255,.65);
 
     transition:
         left 1.2s cubic-bezier(.22,.8,.25,1);
-
-}
-
-
-/* ============================================================
-   PETIT DÉTAIL SOUS LE GOAL
-   ============================================================ */
-
-.goal-bottom-decoration {
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 6px;
-
-    margin-top:
-        10px;
-
-}
-
-
-.goal-bottom-decoration .line {
-
-    width: 38px;
-    height: 1px;
-
-    background:
-
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--gold)
-        );
-
-}
-
-
-.goal-bottom-decoration .line.right {
-
-    transform:
-        scaleX(-1);
-
-}
-
-
-.goal-bottom-decoration .mini-gem {
-
-    width: 6px;
-    height: 6px;
-
-    transform:
-        rotate(45deg);
-
-    background:
-        var(--purple);
-
-    box-shadow:
-        0 0 6px var(--purple);
 
 }
 
@@ -1249,7 +1160,7 @@ body {
 
             <span class="heart">♥</span>
 
-            <span>SUBSCRIBERS</span>
+            <span>MERCI AUX ABONNÉS</span>
 
             <span class="heart">♥</span>
 
@@ -1274,19 +1185,7 @@ body {
             </div>
 
         </div>
-
-
-        <!-- MERCI -->
-
-        <div
-            class="thanks"
-            id="thanksText"
-        >
-            MERCI DE VOTRE SOUTIEN !
-        </div>
-
-
-        <!-- SÉPARATEUR -->
+<!-- SÉPARATEUR -->
 
         <div class="main-separator"></div>
 
@@ -1301,57 +1200,34 @@ body {
             <div class="goal-info">
 
                 <div class="goal-label">
-
                     SUB GOAL
-
                 </div>
 
-
-                <div class="goal-values">
-
-                    <span id="goalText">
-
-                        0 / 80
-
-                    </span>
-
-
-                    <span id="goalPercent">
-
-                        0%
-
-                    </span>
-
+                <div id="goalRewardText" class="goal-reward-text">
+                    NOUVELLE ÉMOTE À DÉBLOQUER !
                 </div>
 
             </div>
-
 
             <!-- BARRE -->
 
-            <div class="progress-shell">
+            <div class="goal-progress-row">
 
-                <div id="progressFill">
+                <div id="goalCurrent" class="goal-edge-value">0</div>
 
-                    <div
-                        class="particles"
-                        id="particles"
-                    ></div>
+                <div class="progress-shell">
+
+                    <div id="progressFill">
+
+                        <div class="particles" id="particles"></div>
+
+                    </div>
+
+                    <div id="progressMarker"></div>
 
                 </div>
 
-                <div id="progressMarker"></div>
-
-            </div>
-
-
-            <div class="goal-bottom-decoration">
-
-                <div class="line"></div>
-
-                <div class="mini-gem"></div>
-
-                <div class="line right"></div>
+                <div id="goalTarget" class="goal-edge-value">80</div>
 
             </div>
 
@@ -1397,17 +1273,7 @@ const CONFIG = {
     */
 
     showGoal: true,
-
-
-    /*
-        Texte sous le pseudo.
-    */
-
-    thanksText:
-        "MERCI DE VOTRE SOUTIEN !",
-
-
-    /*
+/*
         Nombre de petites particules
         dans la barre.
     */
@@ -1471,32 +1337,16 @@ const subscriberName =
     document.getElementById(
         "subscriberName"
     );
-
-
-const thanksText =
-    document.getElementById(
-        "thanksText"
-    );
-
-
 const goalSection =
     document.getElementById(
         "goalSection"
     );
 
 
-const goalText =
-    document.getElementById(
-        "goalText"
-    );
+const goalCurrent = document.getElementById("goalCurrent");
+const goalTarget = document.getElementById("goalTarget");
 
-
-const goalPercent =
-    document.getElementById(
-        "goalPercent"
-    );
-
-
+const goalRewardText = document.getElementById("goalRewardText");
 const progressFill =
     document.getElementById(
         "progressFill"
@@ -1518,11 +1368,6 @@ const particles =
 /* ============================================================
    APPLICATION CONFIG
    ============================================================ */
-
-thanksText.textContent =
-    CONFIG.thanksText;
-
-
 if (!CONFIG.showGoal) {
 
     goalSection.style.display =
@@ -2288,29 +2133,19 @@ function updateGoal(
                 rawPercent
             )
         );
+goalCurrent.textContent = current;
 
+    goalTarget.textContent = goal;
+goalRewardText.textContent =
+        current >= goal
+            ? "NOUVELLE ÉMOTE DÉBLOQUÉE !"
+            : "NOUVELLE ÉMOTE À DÉBLOQUER !";
 
-    const displayedPercent =
-
-        Math.round(
-            rawPercent
-        );
-
-
-    goalText.textContent =
-
-        current +
-        " / " +
-        goal;
-
-
-    goalPercent.textContent =
-
-        displayedPercent +
-        "%";
-
-
-    /*
+    goalRewardText.classList.toggle(
+        "unlocked",
+        current >= goal
+    );
+/*
         Petite temporisation pour
         voir la barre avancer au chargement.
     */
@@ -2376,7 +2211,7 @@ function createParticles() {
         const isPurple =
 
             Math.random() >
-            0.72;
+            0.18;
 
 
         particle.className =
