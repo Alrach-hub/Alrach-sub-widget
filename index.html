@@ -1710,34 +1710,26 @@ async function getSubscribers(
        SUPPRESSION DES DOUBLONS
        ======================================================== */
 
-    const unique =
-        new Map();
+    const unique = new Map();
 
+    // Un seul abonnement par compte. Si Twitch renvoie plusieurs
+    // entrees actives, retenir le tier le plus eleve de cette reponse.
+    const tierRank = { "1000": 1, "2000": 2, "3000": 3 };
 
-    for (
-        const subscriber
-        of subscribers
-    ) {
+    for (const subscriber of subscribers) {
+        const id = String(subscriber.user_id);
+        const previous = unique.get(id);
+        const rank = tierRank[String(subscriber.tier)] || 0;
+        const previousRank = previous
+            ? (tierRank[String(previous.tier)] || 0)
+            : -1;
 
-        if (
-            !unique.has(
-                subscriber.user_id
-            )
-        ) {
-
-            unique.set(
-                subscriber.user_id,
-                subscriber
-            );
-
+        if (!previous || rank > previousRank) {
+            unique.set(id, subscriber);
         }
-
     }
 
-
-    return Array.from(
-        unique.values()
-    );
+    return Array.from(unique.values());
 
 }
 
