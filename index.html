@@ -1865,26 +1865,103 @@ function formatSubscriber(
    AFFICHAGE PSEUDO
    ============================================================ */
 
-function setSubscriberText(
-    subscriber
-) {
+function getSubscriberType(subscriber) {
+    if (subscriber.is_gift === true) return "GIFT";
+    if (subscriber.is_prime === true) return "PRIME";
+    switch (String(subscriber.tier || "")) {
+        case "1000": return "T1";
+        case "2000": return "T2";
+        case "3000": return "T3";
+        default: return "";
+    }
+}
 
-    const text =
-        formatSubscriber(
-            subscriber
-        );
+/* Adaptation de la taille au cadre, suffixe compris. */
+function fitSubscriberText() {
+    const node = subscriberName;
+    const line = node.querySelector(".subscriber-fit-line");
+    const player = node.querySelector(".subscriber-player");
+    if (!line || !player) return;
 
+    player.textContent = player.dataset.fullName || "";
+    node.style.removeProperty("font-size");
 
-    subscriberName.innerHTML =
+    const normalSize = Math.floor(parseFloat(getComputedStyle(node).fontSize)) || 22;
+    const minSize = Math.min(12, normalSize);
+    const area = node.parentElement;
+    const availableWidth = Math.min(node.clientWidth, area ? area.clientWidth : node.clientWidth) - 12;
+    if (availableWidth <= 0) return;
 
-        '<span class="star">✦</span>' +
+    let size = normalSize;
+    const tooWide = () => Math.max(line.offsetWidth, line.scrollWidth) > availableWidth;
+    while (tooWide() && size > minSize) {
+        size--;
+        node.style.setProperty("font-size", size + "px", "important");
+    }
 
-        escapeHTML(
-            text
-        ) +
+    // En dernier recours, raccourcir seulement le pseudo.
+    if (tooWide()) {
+        const chars = Array.from(player.dataset.fullName || "");
+        while (tooWide() && chars.length > 0) {
+            chars.pop();
+            player.textContent = chars.join("") + "…";
+        }
+    }
+}
 
-        '<span class="star">✦</span>';
+function setSubscriberText(subscriber) {
+    const name = formatSubscriber(subscriber);
+    const type = getSubscriberType(subscriber);
 
+    subscriberName.textContent = "";
+
+    const line = document.createElement("div");
+    line.className = "subscriber-fit-line";
+    line.style.display = "inline-block";
+    line.style.width = "max-content";
+    line.style.whiteSpace = "nowrap";
+    line.style.fontSize = "inherit";
+
+    const leftStar = document.createElement("span");
+    leftStar.className = "star";
+    leftStar.textContent = "✦";
+    line.appendChild(leftStar);
+
+    const player = document.createElement("b");
+    player.className = "subscriber-player";
+    player.dataset.fullName = name;
+    player.textContent = name;
+    player.style.fontSize = "inherit";
+    player.style.fontWeight = "inherit";
+    line.appendChild(player);
+
+    if (type) {
+        const badge = document.createElement("b");
+        badge.className = "subscriber-type";
+        badge.textContent = " (" + type + ")";
+        badge.style.setProperty("color", "#ffbf87", "important");
+        badge.style.fontSize = "inherit";
+        badge.style.fontWeight = "inherit";
+        line.appendChild(badge);
+    }
+
+    const rightStar = document.createElement("span");
+    rightStar.className = "star";
+    rightStar.textContent = "✦";
+    line.appendChild(rightStar);
+
+    subscriberName.appendChild(line);
+    fitSubscriberText();
+    requestAnimationFrame(fitSubscriberText);
+}
+
+window.addEventListener("resize", fitSubscriberText);
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitSubscriberText);
+}
+if (typeof ResizeObserver !== "undefined") {
+    const subscriberResizeObserver = new ResizeObserver(fitSubscriberText);
+    subscriberResizeObserver.observe(subscriberName.parentElement);
 }
 
 
@@ -1919,13 +1996,7 @@ function startRotation(
         subscribers.length === 0
     ) {
 
-        subscriberName.innerHTML =
-
-            '<span class="star">✦</span>' +
-
-            "AUCUN SUB ACTIF" +
-
-            '<span class="star">✦</span>';
+        setSubscriberText({ user_name: "AUCUN SUB ACTIF" });
 
 
         return;
@@ -2318,7 +2389,7 @@ let refreshTimer = null;
 let refreshInProgress = false;
 
 function subscriberSignature(subscribers) {
-    return subscribers.map(s => String(s.user_id) + ":" + String(s.user_name || "") + ":" + String(s.tier || "")).sort().join("|");
+    return subscribers.map(s => [String(s.user_id), String(s.user_name || ""), String(s.tier || ""), String(s.is_gift), getSubscriberType(s), String(s.months || "")].join(":")).sort().join("|");
 }
 
 async function refreshSubscribersSilently() {
